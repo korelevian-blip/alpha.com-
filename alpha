@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MinimalistGram - KSEF Project</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; background: #fafafa; }
+        .app-container { max-width: 400px; margin: auto; border: 1px solid #dbdbdb; height: 100vh; overflow-y: auto; background: white; position: relative; }
+        header { position: sticky; top: 0; background: white; border-bottom: 1px solid #dbdbdb; padding: 10px; display: flex; justify-content: space-between; align-items: center; z-index: 10; }
+        .post-card { margin-bottom: 20px; border-bottom: 1px solid #efefef; }
+        .post-header { padding: 10px; font-weight: bold; font-size: 14px; }
+        .post-img { width: 100%; height: 300px; background: #eee; object-fit: cover; }
+        .post-caption { padding: 10px; font-size: 14px; }
+        .overload-screen { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #ff4757; color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; z-index: 20; }
+        .reset-btn { background: white; color: #ff4757; border: none; padding: 15px 30px; border-radius: 5px; font-weight: bold; cursor: pointer; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        function App() {
+            const [viewCount, setViewCount] = React.useState(0);
+            
+            const posts = [
+                { id: 1, user: 'Shadrack_Sigei', text: 'Step 1: Focus on the task.' },
+                { id: 2, user: 'Tony_Kipkoech', text: 'Step 2: Remove all extra books.' },
+                { id: 3, user: 'Tenwek_High', text: 'Excellence through discipline.' },
+                { id: 4, user: 'Science_Fair', text: 'Behavioural Science Category 2026.' },
+                { id: 5, user: 'KSEF_Bomet', text: 'Judgment Day at Kapsimotwo!' }
+            ];
+
+            return (
+                <div className="app-container">
+                    <header>
+                        <span><strong>MinimalistGram</strong></span>
+                        <span style={{color: viewCount >= 5 ? 'red' : 'green'}}>Views: {viewCount}/5</span>
+                    </header>
+
+                    {viewCount < 5 ? (
+                        <div className="feed">
+                            {posts.map(post => (
+                                <div key={post.id} className="post-card" onClick={() => setViewCount(v => v + 1)}>
+                                    <div className="post-header">{post.user}</div>
+                                    <img src={`https://picsum.photos/400/300?random=${post.id}`} className="post-img" />
+                                    <div className="post-caption"><strong>{post.user}</strong> {post.text}</div>
+                                </div>
+                            ))}
+                        </div>
+                    ) : (
+                        <div className="overload-screen">
+                            <h1>CHOICE OVERLOAD!</h1>
+                            <p>You have viewed 5 options. Decision Fatigue is setting in.</p>
+                            <p><strong>Science says:</strong> Close this app and study!</p>
+                            <button className="reset-btn" onClick={() => setViewCount(0)}>Reset Mental Battery</button>
+                        </div>
+                    )}
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
